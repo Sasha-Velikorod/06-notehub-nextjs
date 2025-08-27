@@ -10,7 +10,7 @@ const Footer = () => {
           <p>Developer: Alexandra Velykorod</p>
           <p>
             Contact us:
-            <a href="sasavelikorod@gmail.com"> sasavelikorod@gmail.com</a>
+            <a href="mailto:sasavelikorod@gmail.com">sasavelikorod@gmail.com</a>
           </p>
         </div>
       </div>

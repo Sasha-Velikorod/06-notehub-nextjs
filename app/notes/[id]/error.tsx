@@ -1,12 +1,14 @@
 'use client';
 
 interface ErrorProp {
-  error?: Error;
+  error: Error;
 }
 
 const Error = ({ error }: ErrorProp) => {
   return (
-    <p>Could not fetch note details. {error ? `{error.message}` : null}</p>
+    <div>
+      <p>Could not fetch note details. {error.message}</p>
+    </div>
   );
 };
 

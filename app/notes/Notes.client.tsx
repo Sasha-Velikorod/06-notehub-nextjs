@@ -10,14 +10,13 @@ import NoteForm from '../../components/NoteForm/NoteForm';
 import { useDebouncedCallback } from 'use-debounce';
 import SearchBox from '../../components/SearchBox/SearchBox';
 import Loading from '@/components/Loading/Loading';
-import Error from './error';
 
 const NotesClient = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [search, setSearch] = useState('');
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['notes', currentPage, search],
     queryFn: () => fetchNotes({ page: currentPage, search }),
     placeholderData: keepPreviousData,
@@ -36,7 +35,7 @@ const NotesClient = () => {
   const notes = data?.notes ?? [];
 
   if (isLoading) return <Loading />;
-  if (isError) return <Error />;
+
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
