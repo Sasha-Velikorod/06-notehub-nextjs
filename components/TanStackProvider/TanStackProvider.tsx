@@ -2,15 +2,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 
-interface QueryProviderProps {
+interface TanStackProviderProps {
   children: React.ReactNode;
 }
 
-const QueryProvider = ({ children }: QueryProviderProps) => {
+const TanStackProvider = ({ children }: TanStackProviderProps) => {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 };
 
-export default QueryProvider;
+export default TanStackProvider;

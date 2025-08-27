@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import QueryProvider from '@/components/QueryProvider/QueryProvider';
+import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
 
@@ -17,11 +17,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <QueryProvider>
+        <TanStackProvider>
           <Header />
           {children}
           <Footer />
-        </QueryProvider>
+        </TanStackProvider>
       </body>
     </html>
   );
